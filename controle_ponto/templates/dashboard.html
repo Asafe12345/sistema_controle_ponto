@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-primary">Painel do Administrador</h2>
+    <button class="btn btn-outline-secondary" onclick="window.print()">Exportar PDF</button>
+</div>
+
+<div class="card shadow-sm border-0 rounded-3">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Funcionário</th>
+                        <th>E-mail</th>
+                        <th>Tipo de Registro</th>
+                        <th>Data e Hora (UTC)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for reg in registros %}
+                    <tr>
+                        <td>{{ reg.funcionario.nome }}</td>
+                        <td class="text-muted">{{ reg.funcionario.email }}</td>
+                        <td>
+                            <span class="badge bg-{{ 'success' if reg.tipo == 'Entrada' else 'danger' }}">
+                                {{ reg.tipo }}
+                            </span>
+                        </td>
+                        <td>{{ reg.timestamp.strftime('%d/%m/%Y %H:%M:%S') }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="4" class="text-center py-4 text-muted">Nenhum registro no sistema.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
